@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sidequests — Get Life Ready</title>
+<meta name="description" content="A structured training program for iPhone. It quietly tells you when you're ready for something new.">
+<meta name="theme-color" content="#141414">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getsidequests.app/">
+<meta property="og:title" content="Sidequests — Get Life Ready">
+<meta property="og:description" content="Train. The wins find you.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>
+  /*
+    Site settings. Edit, commit and push; GitHub Pages republishes in a minute or two.
+    Only switch on what is true today.
+  */
+  window.SITE = {
+    // false: the button reads "Coming soon". true: it links to the App Store listing.
+    live: false,
+    appStoreUrl: 'https://apps.apple.com/app/id6834670173',
+
+    // The real average App Store rating, once the App Store shows one (for example 4.9).
+    // null hides the rating line.
+    rating: null,
+
+    // Press features that have actually happened. An empty list hides the "Featured on" row.
+    // Each entry: { name: 'Product Hunt', note: '#1 Product of the Day', logo: 'assets/press/producthunt.svg' }
+    // "note" and "logo" are optional; without a logo the name is set in the site's own lettering.
+    press: []
+  };
+</script>
+
+<style>
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url(assets/fonts/barlow-condensed-800.woff2) format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400 800; font-display: swap; src: url(assets/fonts/inter-var.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-display: swap; src: url(assets/fonts/jetbrains-mono-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Libre Baskerville'; font-weight: 400; font-display: swap; src: url(assets/fonts/libre-baskerville-400.woff2) format('woff2'); }
+
+  :root { --ink: #141414; --cream: #EDEAE3; --coral: #FF5A36; --muted: #8a877f; --soft: #bdb9b0; --ease: cubic-bezier(.2, .8, .2, 1); }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(70% 85% at 66% 46%, #1e1e1e 0%, #141414 55%, #0d0d0d 100%) #141414;
+    color: var(--cream); font-family: Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
+
+  /* ---------- Stage: one 16:9 canvas, scaled to fit any landscape window ---------- */
+  .stage {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(100vw, calc(100vh * 16 / 9), 1920px); aspect-ratio: 16 / 9;
+    container-type: inline-size;
+  }
+  @supports (height: 100svh) { .stage { width: min(100vw, calc(100svh * 16 / 9), 1920px); } }
+
+  .brand { position: absolute; z-index: 3; left: 4cqw; top: 3.4cqw; display: flex; align-items: center; gap: 1.1cqw; text-decoration: none; }
+  .brand img { width: 3.2cqw; height: 3.2cqw; border-radius: 50%; display: block; }
+  .brand span { font: 400 1.9cqw 'Libre Baskerville', serif; }
+
+  .copy { position: absolute; z-index: 3; left: 6cqw; top: 26cqw; transform: translateY(-50%); max-width: 40cqw; }
+  .eyebrow { font: 600 1.1cqw Inter; letter-spacing: .35cqw; text-transform: uppercase; color: var(--coral); margin: 0 0 1.6cqw; }
+  h1 { font: 800 6cqw/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3px; margin: 0; }
+  h1 .ln { display: block; }
+  .sub { font: 400 1.4cqw/1.6 'Libre Baskerville', serif; color: var(--soft); margin: 2cqw 0 2.4cqw; max-width: 32cqw; }
+
+  .store {
+    display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.15;
+    background: var(--cream); color: #111; border-radius: 1.1cqw; padding: 1cqw 1.9cqw;
+    font: 600 1.25cqw Inter; text-decoration: none;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .store small { font: 500 .8cqw Inter; color: #555; }
+  a.store:hover { transform: translateY(-.15cqw); box-shadow: 0 .8cqw 2.4cqw rgba(255, 90, 54, .28); }
+  .store.soon { background: rgba(237, 234, 227, .04); color: var(--cream); box-shadow: inset 0 0 0 1px #474542; cursor: default; }
+  .store.soon small { color: var(--muted); display: flex; align-items: center; gap: .6cqw; }
+  .store.soon small::before { content: ''; width: .5cqw; height: .5cqw; border-radius: 50%; background: var(--coral); animation: beat 2.4s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+
+  .rating { display: flex; align-items: center; gap: 1cqw; margin-top: 1.6cqw; font: 500 1.05cqw Inter; color: var(--soft); }
+  .rating[hidden] { display: none; }
+  .rating b { color: var(--cream); font: 800 1.8cqw 'Barlow Condensed'; }
+  .rating .stars { color: var(--coral); letter-spacing: .25cqw; font-size: 1.2cqw; }
+  .rating .stars i { font-style: normal; color: #3a3a3a; }
+
+  /* ---------- Phone. Sizes inside are in the phone's own width (cqw of .phone-pos) ---------- */
+  .phone-wrap { position: absolute; z-index: 2; left: 58cqw; top: 6cqw; width: 18cqw; }
+  .phone-pos { position: relative; width: 100%; aspect-ratio: 9 / 19.5; container-type: inline-size; animation: rise 1.5s var(--ease) .25s both; }
+  .halo { position: absolute; inset: -30% -60%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 54, .28), rgba(255, 90, 54, 0)); opacity: 0; pointer-events: none; }
+  .phone-pos.win .halo { animation: halo 1.8s ease-out; }
+  @keyframes halo { 0% { opacity: 0; transform: scale(.8) } 25% { opacity: 1 } 100% { opacity: 0; transform: scale(1.15) } }
+  .phone {
+    position: relative; width: 100%; height: 100%; border-radius: 18.5cqw; background: #050505; padding: 2.5cqw;
+    box-shadow: 0 0 0 1.2cqw #3b3b3b, 0 0 0 1.5cqw #1b1b1b, 0 16cqw 34cqw rgba(0, 0, 0, .7);
+    animation: float 8s ease-in-out infinite;
+  }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 16cqw; overflow: hidden; background: var(--ink); }
+  .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .5s ease, transform 1.2s var(--ease); }
+  .scr img.on { opacity: 1; transform: none; }
+  .glare { position: absolute; inset: 2.5cqw; border-radius: 16cqw; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, 0) 32%); }
+  @keyframes float {
+    0%, 100% { transform: perspective(1400px) rotateY(-14deg) rotateX(4deg) translateY(0); }
+    50% { transform: perspective(1400px) rotateY(-9deg) rotateX(2.5deg) translateY(-5cqw); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+
+  /* ---------- The route: training as a line, wins as rings ---------- */
+  svg.route { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; transition: opacity .7s; }
+  svg.route.fading { opacity: 0; }
+  .ahead { fill: none; stroke: #343434; stroke-width: 1; stroke-dasharray: 1.5 7; stroke-linecap: round; }
+  .done-line { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+  .tick { fill: #2f2f2f; transition: fill .5s; }
+  .tick.on { fill: #cfcac0; }
+  .win .ring { fill: var(--ink); stroke: var(--coral); stroke-width: 1.4; transition: fill .35s; }
+  .win.on .ring { fill: var(--coral); }
+  .win .pulse { fill: none; stroke: var(--coral); stroke-width: 1; opacity: 0; }
+  .win.on .pulse { animation: pulse 1.2s ease-out 1; }
+  @keyframes pulse { 0% { r: 6; opacity: .9 } 100% { r: 26; opacity: 0 } }
+  .win text { opacity: 0; transition: opacity .5s; }
+  .win.on text { opacity: 1; }
+  .win .k, .next text { font: 500 9.5px 'JetBrains Mono', monospace; letter-spacing: 1.6px; }
+  .win .k { fill: var(--muted); }
+  .win .n { font: 600 13px Inter, sans-serif; fill: var(--cream); }
+  .next circle { fill: none; stroke: #4a4a4a; stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .next text { fill: #6f6c66; }
+  .head { fill: var(--coral); }
+
+  /* ---------- Featured on ---------- */
+  .feat { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.4cqw; display: flex; flex-direction: column; align-items: center; gap: .9cqw; }
+  .feat[hidden] { display: none; }
+  .feat .t { font: 600 .85cqw Inter; letter-spacing: .3cqw; text-transform: uppercase; color: var(--muted); }
+  .feat .row { display: flex; justify-content: center; gap: 6cqw; }
+  .feat.moving .row { width: 60cqw; overflow: hidden; gap: 0; justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .feat .track { display: flex; align-items: center; }
+  .feat.moving .track { gap: 0; transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+  .feat:not(.moving) .track { gap: 6cqw; }
+  .feat .slot { display: flex; justify-content: center; align-items: flex-end; height: 3cqw; }
+  .feat.moving .slot { width: 15cqw; }
+  .lg { display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; color: var(--cream); font: 800 1.9cqw/1 'Barlow Condensed'; }
+  .lg small { font: 500 .62cqw 'JetBrains Mono', monospace; letter-spacing: .12cqw; text-transform: uppercase; color: var(--soft); margin-bottom: .35cqw; }
+  .lg img { height: 2.4cqw; width: auto; display: block; }
+
+  /* ---------- Entrance ---------- */
+  .reveal { opacity: 0; transform: translateY(1.2cqw); animation: up 1s var(--ease) forwards; animation-delay: var(--d, 0s); }
+  @keyframes up { to { opacity: 1; transform: none; } }
+
+  /* ---------- Portrait (phones, tablets upright): one column that fills the screen ---------- */
+  @media (max-aspect-ratio: 1/1) {
+    .stage {
+      inset: 0; left: 0; top: 0; transform: none; width: auto; aspect-ratio: auto;
+      display: flex; flex-direction: column; container-type: size;
+      padding: calc(env(safe-area-inset-top) + 5vw) 7vw calc(env(safe-area-inset-bottom) + 5vw);
+    }
+    .brand, .feat, .phone-wrap { position: relative; left: auto; top: auto; right: auto; bottom: auto; }
+    .copy { display: contents; }
+    .brand { order: 0; gap: 2.8cqw; margin-bottom: 3.6cqh; }
+    .brand img { width: 9cqw; height: 9cqw; }
+    .brand span { font-size: 5.6cqw; }
+    .eyebrow { order: 1; font-size: 3cqw; letter-spacing: .9cqw; margin-bottom: 1.6cqh; position: relative; z-index: 3; }
+    h1 { order: 2; font-size: min(14cqw, 6.6cqh); position: relative; z-index: 3; }
+    .sub { display: none; }
+    .phone-wrap { order: 3; flex: 1 1 0; min-height: 0; width: auto; display: flex; justify-content: center; align-items: center; margin: 3cqh 0 3.2cqh; }
+    .phone-pos { height: 100%; width: auto; max-width: 62cqw; }
+    .store { order: 4; position: relative; z-index: 3; align-items: center; text-align: center; font-size: 4.4cqw; padding: 3.6cqw; border-radius: 4cqw; }
+    .store small { font-size: 2.9cqw; }
+    .store.soon small { gap: 1.8cqw; }
+    .store.soon small::before { width: 1.6cqw; height: 1.6cqw; }
+    .rating { order: 5; position: relative; z-index: 3; justify-content: center; font-size: 3.2cqw; gap: 2.4cqw; margin-top: 2.4cqh; }
+    .rating b { font-size: 5.4cqw; }
+    .rating .stars { font-size: 3.6cqw; letter-spacing: .6cqw; }
+    .feat { order: 6; margin-top: 3cqh; gap: 1.6cqh; }
+    .feat .t { font-size: 2.6cqw; letter-spacing: .7cqw; }
+    .feat:not(.moving) .track { gap: 10cqw; }
+    .feat.moving .row { width: 100%; }
+    .feat.moving .slot { width: 50cqw; }
+    .feat .slot { height: 9cqw; }
+    .lg { font-size: 5.6cqw; }
+    .lg small { font-size: 1.9cqw; letter-spacing: .3cqw; margin-bottom: 1cqw; }
+    .lg img { height: 7cqw; }
+    .win text, .next text { display: none; }
+    .reveal { transform: translateY(3cqw); }
+  }
+
+  /* ---------- Reduced motion: one still frame, nothing moves ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .phone { transform: perspective(1400px) rotateY(-12deg) rotateX(3deg); }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <a class="brand reveal" href="./" aria-label="Sidequests home"><img src="assets/emblem.png" alt="" width="80" height="80"><span>Sidequests</span></a>
+
+  <svg class="route" id="route" aria-hidden="true" focusable="false"></svg>
+
+  <div class="copy">
+    <p class="eyebrow reveal" style="--d:.15s">Get life ready</p>
+    <h1><span class="ln reveal" style="--d:.25s">Train.</span><span class="ln reveal" style="--d:.38s">The wins</span><span class="ln reveal" style="--d:.51s">find you.</span></h1>
+    <p class="sub reveal" style="--d:.7s">One structured program. It quietly tells you when you're ready for something new.</p>
+    <span class="store soon reveal" id="cta" style="--d:.85s"><small>Coming soon to the</small>App Store</span>
+    <div class="rating reveal" id="rating" style="--d:1s" hidden></div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone-pos" id="phone" role="img" aria-label="The Sidequests app: a workout, a surprise challenge, and the moment it is done">
+      <div class="halo"></div>
+      <div class="phone"><div class="scr">
+        <img data-s="film" src="assets/screens/film.jpg" alt="" decoding="async">
+        <img data-s="takeover" src="assets/screens/takeover.jpg" alt="" class="on" decoding="async">
+        <img data-s="workout" src="assets/screens/workout.jpg" alt="" decoding="async">
+        <img data-s="done" src="assets/screens/done.jpg" alt="" decoding="async">
+        <img data-s="home" src="assets/screens/home.jpg" alt="" decoding="async">
+        <img data-s="run" src="assets/screens/run.jpg" alt="" decoding="async">
+      </div><div class="glare"></div></div>
+    </div>
+  </div>
+
+  <section class="feat reveal" id="feat" style="--d:1.1s" aria-label="Featured on" hidden>
+    <span class="t">Featured on</span>
+    <div class="row"><div class="track" id="track"></div></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var S = window.SITE || {};
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var portrait = matchMedia('(max-aspect-ratio: 1/1)');
+
+  /* ---------- Settings: button, rating, press ---------- */
+  if (S.live && S.appStoreUrl) {
+    var old = document.getElementById('cta'), a = document.createElement('a');
+    a.id = 'cta'; a.className = 'store reveal'; a.style.cssText = old.style.cssText; a.href = S.appStoreUrl;
+    a.innerHTML = '<small>Download on the</small>App Store';
+    old.replaceWith(a);
+  }
+
+  if (typeof S.rating === 'number' && S.rating > 0 && S.rating <= 5) {
+    var r = document.getElementById('rating'), full = Math.round(S.rating), stars = '';
+    for (var i = 0; i < 5; i++) stars += i < full ? '★' : '<i>★</i>';
+    r.innerHTML = '<b>' + S.rating.toFixed(1) + '</b><span class="stars" aria-hidden="true">' + stars + '</span><span>on the App Store</span>';
+    r.setAttribute('aria-label', 'Rated ' + S.rating.toFixed(1) + ' out of 5 on the App Store');
+    r.hidden = false;
+  }
+
+  var press = Array.isArray(S.press) ? S.press.filter(function (p) { return p && p.name; }) : [];
+  if (press.length) {
+    var feat = document.getElementById('feat'), track = document.getElementById('track');
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var slot = function (p) {
+      var inner = p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">'
+                         : (p.note ? '<small>' + esc(p.note) + '</small>' : '') + esc(p.name);
+      return '<span class="slot"><span class="lg">' + inner + '</span></span>';
+    };
+    var moving = press.length > 3 && !reduce.matches;
+    var list = moving ? press.concat(press) : press;
+    track.innerHTML = list.map(slot).join('');
+    feat.classList.toggle('moving', moving);
+    feat.hidden = false;
+    if (moving) {
+      var step = 0;
+      setInterval(function () {
+        var w = track.firstElementChild.getBoundingClientRect().width;
+        step++;
+        track.style.transition = '';
+        track.style.transform = 'translateX(' + (-w * step) + 'px)';
+        if (step === press.length) {
+          setTimeout(function () { track.style.transition = 'none'; track.style.transform = 'translateX(0)'; step = 0; }, 950);
+        }
+      }, 3000);
+    }
+  }
+
+  /* ---------- The route ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var LAYOUTS = {
+    wide: {
+      view: '0 0 1600 900', fit: 'xMidYMid meet',
+      d: 'M 560 800 C 660 800, 740 770, 840 745 S 1150 790, 1290 650 S 1335 430, 1300 360 S 1300 180, 1460 130 S 1580 90, 1660 40',
+      fade: [560, 800, 1500, 100], gap: 22,
+      wins: [ { at: .17, k: 'WEEK 3', n: 'Three pull-ups', dx: -16, dy: -16, a: 'end', s: 'takeover' },
+              { at: .47, k: 'WEEK 5', n: 'Thirty-second hang', dx: 18, dy: 4, a: 'start', s: 'done' },
+              { at: .71, k: 'WEEK 7', n: 'One kilometre, no stopping', dx: 18, dy: 4, a: 'start', s: 'run' } ],
+      next: { at: .9, k: 'NEXT · WHEN YOU’RE READY', dx: -14, dy: -14, a: 'end' }
+    },
+    tall: {
+      view: '0 0 400 866', fit: 'xMidYMid slice',
+      d: 'M -20 700 C 40 690, 70 640, 70 580 S 30 450, 80 400 S 340 420, 350 350 S 320 230, 420 210',
+      fade: [-20, 700, 420, 210], gap: 14,
+      wins: [ { at: .3, s: 'takeover' }, { at: .55, s: 'done' }, { at: .77, s: 'run' } ],
+      next: { at: .93 }
+    }
+  };
+  var travelScreens = ['film', 'workout', 'home', 'home'];
+
+  var svg = document.getElementById('route');
+  var phone = document.getElementById('phone');
+  var imgs = [].slice.call(phone.querySelectorAll('img'));
+  var show = function (name) { imgs.forEach(function (im) { im.classList.toggle('on', im.dataset.s === name); }); };
+  var flash = function () { phone.classList.remove('win'); void phone.offsetWidth; phone.classList.add('win'); };
+  var raf = 0, startTimer = 0;
+
+  function build() {
+    cancelAnimationFrame(raf); clearTimeout(startTimer);
+    var cfg = portrait.matches ? LAYOUTS.tall : LAYOUTS.wide;
+    svg.setAttribute('viewBox', cfg.view);
+    svg.setAttribute('preserveAspectRatio', cfg.fit);
+    svg.classList.remove('fading');
+    svg.innerHTML =
+      '<defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="' + cfg.fade[0] + '" y1="' + cfg.fade[1] + '" x2="' + cfg.fade[2] + '" y2="' + cfg.fade[3] + '">' +
+      '<stop offset="0" stop-color="#FF5A36" stop-opacity="0"/><stop offset=".5" stop-color="#FF5A36" stop-opacity=".9"/><stop offset="1" stop-color="#FF5A36"/></linearGradient></defs>';
+    var mk = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+
+    var ahead = mk('path', { d: cfg.d, 'class': 'ahead' });
+    var done = mk('path', { d: cfg.d, 'class': 'done-line', stroke: 'url(#fade)' });
+    var L = ahead.getTotalLength();
+    done.style.strokeDasharray = L + ' ' + L; done.style.strokeDashoffset = L;
+
+    var ticks = [];
+    for (var s = cfg.gap; s < L * cfg.next.at - 8; s += cfg.gap) {
+      if (cfg.wins.some(function (w) { return Math.abs(w.at * L - s) < cfg.gap * .7; })) continue;
+      var tp = ahead.getPointAtLength(s);
+      ticks.push({ s: s, e: mk('circle', { cx: tp.x, cy: tp.y, r: 1.6, 'class': 'tick' }) });
+    }
+    var wins = cfg.wins.map(function (w) {
+      var p = ahead.getPointAtLength(w.at * L), g = mk('g', { 'class': 'win' });
+      mk('circle', { cx: p.x, cy: p.y, r: 6, 'class': 'pulse' }, g);
+      mk('circle', { cx: p.x, cy: p.y, r: 5.5, 'class': 'ring' }, g);
+      if (w.k) {
+        mk('text', { x: p.x + w.dx, y: p.y + w.dy - 9, 'text-anchor': w.a, 'class': 'k' }, g).textContent = w.k;
+        mk('text', { x: p.x + w.dx, y: p.y + w.dy + 8, 'text-anchor': w.a, 'class': 'n' }, g).textContent = w.n;
+      }
+      return { g: g, s: w.at * L, screen: w.s };
+    });
+    var np = ahead.getPointAtLength(cfg.next.at * L), ng = mk('g', { 'class': 'next' });
+    mk('circle', { cx: np.x, cy: np.y, r: 5.5 }, ng);
+    if (cfg.next.k) mk('text', { x: np.x + cfg.next.dx, y: np.y + cfg.next.dy, 'text-anchor': cfg.next.a }, ng).textContent = cfg.next.k;
+    var head = mk('circle', { r: 4, 'class': 'head', filter: 'url(#glow)' });
+
+    var stops = [0].concat(wins.map(function (w) { return w.s; }), [cfg.next.at * L]);
+
+    function draw(pos) {
+      var p = ahead.getPointAtLength(Math.max(.01, pos));
+      head.setAttribute('cx', p.x); head.setAttribute('cy', p.y);
+      done.style.strokeDashoffset = L - pos;
+      ticks.forEach(function (t) { t.e.classList.toggle('on', t.s <= pos); });
+      wins.forEach(function (w) { w.g.classList.toggle('on', pos >= w.s - .5); });
+    }
+
+    // Still frame: the line drawn to the last win, the phone on the first surprise.
+    if (reduce.matches) { draw(wins[wins.length - 1].s); show('takeover'); return; }
+
+    // Timeline: travel, hold at each win (the phone cuts to it), travel to "next", hold, fade, repeat.
+    var plan = [], t = 0;
+    for (var i = 1; i < stops.length; i++) {
+      var last = i === stops.length - 1, travel = last ? 1500 : 2300, hold = last ? 1800 : 1200;
+      plan.push({ t0: t, t1: t + travel, from: stops[i - 1], to: stops[i], screen: travelScreens[i - 1] }); t += travel;
+      plan.push({ t0: t, t1: t + hold, from: stops[i], to: stops[i], screen: wins[i - 1] ? wins[i - 1].screen : 'home', win: !!wins[i - 1] }); t += hold;
+    }
+    var end = t, total = t + 800, start = 0, lastSeg = null;
+
+    function frame(now) {
+      if (!start) start = now;
+      var el = now - start;
+      if (el >= total) { start = now; el = 0; }
+      svg.classList.toggle('fading', el > end);
+      var seg = plan[plan.length - 1];
+      for (var j = 0; j < plan.length; j++) if (el >= plan[j].t0 && el < plan[j].t1) { seg = plan[j]; break; }
+      var k = seg.t1 > seg.t0 ? ease(Math.min(1, (el - seg.t0) / (seg.t1 - seg.t0))) : 1;
+      draw(el > end ? stops[stops.length - 1] : seg.from + (seg.to - seg.from) * k);
+      if (seg !== lastSeg) { show(seg.screen); if (seg.win) flash(); lastSeg = seg; }
+      raf = requestAnimationFrame(frame);
+    }
+    draw(0); show('film');
+    startTimer = setTimeout(function () { raf = requestAnimationFrame(frame); }, 900);
+  }
+
+  var onChange = function () { build(); };
+  if (portrait.addEventListener) { portrait.addEventListener('change', onChange); reduce.addEventListener('change', onChange); }
+  else { portrait.addListener(onChange); reduce.addListener(onChange); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+})();
+</script>
+</body>
+</html>
