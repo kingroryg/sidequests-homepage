@@ -50,4 +50,4 @@ GitHub Pages from a private repository needs a paid GitHub plan; the published s
 - `assets/emblem.png`, `favicon.png`, `apple-touch-icon.png` — the Sidequests emblem and app icon.
 - `assets/fonts/` — Barlow Condensed, Inter, JetBrains Mono and Libre Baskerville (Latin subsets), each under the SIL Open Font License; the licence texts sit beside the font files.
 
-`/privacy` is not served by this site yet.
+The privacy policy is served from `privacy/index.html` at `https://getsidequests.app/privacy/`.
