@@ -147,7 +147,8 @@
   .lg { display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; color: var(--cream); font: 800 1.9cqw/1 'Barlow Condensed'; }
   .lg small { font: 500 .62cqw 'JetBrains Mono', monospace; letter-spacing: .12cqw; text-transform: uppercase; color: var(--soft); margin-bottom: .35cqw; }
   .lg img { height: 2.4cqw; width: auto; display: block; }
-  .privacy { position: absolute; z-index: 3; left: 4cqw; bottom: 1.4cqw; display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); font-size: .8rem; text-underline-offset: .2em; }
+  .footer-links { position: absolute; z-index: 3; left: 4cqw; bottom: 1.4cqw; display: inline-flex; align-items: center; gap: 1rem; color: var(--soft); font-size: .8rem; }
+  .footer-links a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
 
   /* ---------- Entrance ---------- */
   .reveal { opacity: 0; transform: translateY(1.2cqw); animation: up 1s var(--ease) forwards; animation-delay: var(--d, 0s); }
@@ -178,7 +179,7 @@
     .rating b { font-size: 5.4cqw; }
     .rating .stars { font-size: 3.6cqw; letter-spacing: .6cqw; }
     .feat { order: 6; margin-top: 3cqh; gap: 1.6cqh; }
-    .privacy { position: relative; left: auto; bottom: auto; order: 7; align-self: center; }
+    .footer-links { position: relative; left: auto; bottom: auto; order: 7; align-self: center; }
     .feat .t { font-size: 2.6cqw; letter-spacing: .7cqw; }
     .feat:not(.moving) .track { gap: 10cqw; }
     .feat.moving .row { width: 100%; }
@@ -231,7 +232,10 @@
     <span class="t">Featured on</span>
     <div class="row"><div class="track" id="track"></div></div>
   </section>
-  <a class="privacy" href="privacy/">Privacy policy</a>
+  <nav class="footer-links" aria-label="Support and privacy">
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy policy</a>
+  </nav>
 </main>
 
 <script>
