@@ -1,6 +1,6 @@
 # getsidequests.app
 
-The one-screen marketing page for **Sidequests — Get Life Ready**, an iPhone training app. Plain HTML, CSS and a little JavaScript; no build step, no framework, no third-party requests (fonts are self-hosted).
+The one-screen marketing page for **Sidequests · Train to say yes.**, an iPhone training app. Plain HTML, CSS and a little JavaScript; no build step, no framework, no third-party requests (fonts are self-hosted).
 
 ## Settings
 
@@ -46,7 +46,7 @@ GitHub Pages from a private repository needs a paid GitHub plan; the published s
 
 ## Assets
 
-- `assets/screens/` — screenshots of the Sidequests app.
+- `assets/screens/` — WebP exports of the app repository’s `docs/design/app-store/screens/` using synthetic accounts. The animated route follows a plan, a shorter session and an earned outing. Avoid promising a specific activity on a fixed week.
 - `assets/emblem.png`, `favicon.png`, `apple-touch-icon.png` — the Sidequests emblem and app icon.
 - `assets/fonts/` — Barlow Condensed, Inter, JetBrains Mono and Libre Baskerville (Latin subsets), each under the SIL Open Font License; the licence texts sit beside the font files.
 

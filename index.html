@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sidequests — Get Life Ready</title>
-<meta name="description" content="A structured training program for iPhone. It quietly tells you when you're ready for something new.">
+<title>Sidequests | Train to say yes.</title>
+<meta name="description" content="Get a personal strength and cardio plan on iPhone. Turn workouts into real-world Sidequests and see why each one fits you.">
 <meta name="theme-color" content="#141414">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getsidequests.app/">
-<meta property="og:title" content="Sidequests — Get Life Ready">
-<meta property="og:description" content="Train. The wins find you.">
+<meta property="og:title" content="Sidequests | Train to say yes.">
+<meta property="og:description" content="“Hike on Saturday?” Build strength and stamina for plans outside the gym. Earn outings that fit the training you’ve done.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,10 +67,11 @@
   .brand span { font: 400 1.9cqw 'Libre Baskerville', serif; }
 
   .copy { position: absolute; z-index: 3; left: 6cqw; top: 26cqw; transform: translateY(-50%); max-width: 40cqw; }
-  .eyebrow { font: 600 1.1cqw Inter; letter-spacing: .35cqw; text-transform: uppercase; color: var(--coral); margin: 0 0 1.6cqw; }
-  h1 { font: 800 6cqw/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3px; margin: 0; }
+  .eyebrow { font: italic 1.8cqw 'Libre Baskerville', serif; color: var(--soft); margin: 0 0 1.6cqw; }
+  h1 { font: 800 7.45cqw/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3px; margin: 0; }
   h1 .ln { display: block; }
-  .sub { font: 400 1.4cqw/1.6 'Libre Baskerville', serif; color: var(--soft); margin: 2cqw 0 2.4cqw; max-width: 32cqw; }
+  h1 .ln:last-child { color: var(--coral); }
+  .sub { font: 400 1.4cqw/1.6 'Libre Baskerville', serif; color: var(--soft); margin: 1.9cqw 0 2.25cqw; max-width: 33cqw; text-wrap: pretty; }
 
   .store {
     display: inline-flex; flex-direction: column; justify-content: center; line-height: 1.15;
@@ -166,20 +167,21 @@
     .brand { order: 0; gap: 2.8cqw; margin-bottom: 3.6cqh; }
     .brand img { width: 9cqw; height: 9cqw; }
     .brand span { font-size: 5.6cqw; }
-    .eyebrow { order: 1; font-size: 3cqw; letter-spacing: .9cqw; margin-bottom: 1.6cqh; position: relative; z-index: 3; }
+    .eyebrow { order: 1; font-size: clamp(16px, 4.5cqw, 24px); margin-bottom: 1.4cqh; position: relative; z-index: 3; }
     h1 { order: 2; font-size: min(14cqw, 6.6cqh); position: relative; z-index: 3; }
-    .sub { display: none; }
-    .phone-wrap { order: 3; flex: 1 1 0; min-height: 0; width: auto; display: flex; justify-content: center; align-items: center; margin: 3cqh 0 3.2cqh; }
+    .sub { order: 3; position: relative; z-index: 3; font: 400 clamp(14px, 4cqw, 20px)/1.4 Inter, sans-serif;
+      max-width: 36ch; margin: 1.6cqh 0 0; }
+    .phone-wrap { order: 4; flex: 1 1 0; min-height: 0; width: auto; display: flex; justify-content: center; align-items: center; margin: 2.4cqh 0 2.6cqh; }
     .phone-pos { height: 100%; width: auto; max-width: 62cqw; }
-    .store { order: 4; position: relative; z-index: 3; align-items: center; text-align: center; font-size: 4.4cqw; padding: 3.6cqw; border-radius: 4cqw; }
+    .store { order: 5; position: relative; z-index: 3; align-items: center; text-align: center; font-size: 4.4cqw; padding: 3.6cqw; border-radius: 4cqw; }
     .store small { font-size: 2.9cqw; }
     .store.soon small { gap: 1.8cqw; }
     .store.soon small::before { width: 1.6cqw; height: 1.6cqw; }
-    .rating { order: 5; position: relative; z-index: 3; justify-content: center; font-size: 3.2cqw; gap: 2.4cqw; margin-top: 2.4cqh; }
+    .rating { order: 6; position: relative; z-index: 3; justify-content: center; font-size: 3.2cqw; gap: 2.4cqw; margin-top: 2.4cqh; }
     .rating b { font-size: 5.4cqw; }
     .rating .stars { font-size: 3.6cqw; letter-spacing: .6cqw; }
     .feat { order: 6; margin-top: 3cqh; gap: 1.6cqh; }
-    .footer-links { position: relative; left: auto; bottom: auto; order: 7; align-self: center; }
+    .footer-links { position: relative; left: auto; bottom: auto; order: 7; align-self: center; font-size: clamp(11px, 2.9cqw, 14px); column-gap: .8em; }
     .feat .t { font-size: 2.6cqw; letter-spacing: .7cqw; }
     .feat:not(.moving) .track { gap: 10cqw; }
     .feat.moving .row { width: 100%; }
@@ -207,23 +209,23 @@
   <svg class="route" id="route" aria-hidden="true" focusable="false"></svg>
 
   <div class="copy">
-    <p class="eyebrow reveal" style="--d:.15s">Get life ready</p>
-    <h1><span class="ln reveal" style="--d:.25s">Train.</span><span class="ln reveal" style="--d:.38s">The wins</span><span class="ln reveal" style="--d:.51s">find you.</span></h1>
-    <p class="sub reveal" style="--d:.7s">One structured program. It quietly tells you when you're ready for something new.</p>
+    <p class="eyebrow reveal" style="--d:.15s">“Hike on Saturday?”</p>
+    <h1><span class="ln reveal" style="--d:.25s">Train to</span> <span class="ln reveal" style="--d:.38s">say yes.</span></h1>
+    <p class="sub reveal" style="--d:.7s">Get a strength and cardio plan that fits your day. Earn Sidequests that show what you can do outside the gym.</p>
     <span class="store soon reveal" id="cta" style="--d:.85s"><small>Coming soon to the</small>App Store</span>
     <div class="rating reveal" id="rating" style="--d:1s" hidden></div>
   </div>
 
   <div class="phone-wrap">
-    <div class="phone-pos" id="phone" role="img" aria-label="The Sidequests app: a workout, a surprise challenge, and the moment it is done">
+    <div class="phone-pos" id="phone" role="img" aria-label="Sidequests on iPhone. Shorten today’s workout, follow the exercises, and earn an outing like Coffee on foot.">
       <div class="halo"></div>
       <div class="phone"><div class="scr">
-        <img data-s="film" src="assets/screens/film.jpg" alt="" decoding="async">
-        <img data-s="takeover" src="assets/screens/takeover.jpg" alt="" class="on" decoding="async">
-        <img data-s="workout" src="assets/screens/workout.jpg" alt="" decoding="async">
-        <img data-s="done" src="assets/screens/done.jpg" alt="" decoding="async">
-        <img data-s="home" src="assets/screens/home.jpg" alt="" decoding="async">
-        <img data-s="run" src="assets/screens/run.jpg" alt="" decoding="async">
+        <img data-s="lift" src="assets/screens/lift.webp" alt="" class="on" fetchpriority="high">
+        <img data-s="plan" src="assets/screens/plan.webp" alt="" decoding="async">
+        <img data-s="long" src="assets/screens/long.webp" alt="" decoding="async">
+        <img data-s="short" src="assets/screens/short.webp" alt="" decoding="async">
+        <img data-s="coffee" src="assets/screens/coffee.webp" alt="" decoding="async">
+        <img data-s="path" src="assets/screens/path.webp" alt="" decoding="async">
       </div><div class="glare"></div></div>
     </div>
   </div>
@@ -298,20 +300,20 @@
       view: '0 0 1600 900', fit: 'xMidYMid meet',
       d: 'M 560 800 C 660 800, 740 770, 840 745 S 1150 790, 1290 650 S 1335 430, 1300 360 S 1300 180, 1460 130 S 1580 90, 1660 40',
       fade: [560, 800, 1500, 100], gap: 22,
-      wins: [ { at: .17, k: 'WEEK 3', n: 'Three pull-ups', dx: -16, dy: -16, a: 'end', s: 'takeover' },
-              { at: .47, k: 'WEEK 5', n: 'Thirty-second hang', dx: 18, dy: 4, a: 'start', s: 'done' },
-              { at: .71, k: 'WEEK 7', n: 'One kilometre, no stopping', dx: 18, dy: 4, a: 'start', s: 'run' } ],
+      wins: [ { at: .17, k: 'YOUR PLAN', n: 'Strength and cardio', dx: -16, dy: -16, a: 'end', s: 'plan' },
+              { at: .47, k: 'SHORTER TODAY', n: '25 minutes', dx: 18, dy: 4, a: 'start', s: 'short' },
+              { at: .71, k: 'SIDEQUEST', n: 'Coffee on foot', dx: 18, dy: 4, a: 'start', s: 'coffee' } ],
       next: { at: .9, k: 'NEXT · WHEN YOU’RE READY', dx: -14, dy: -14, a: 'end' }
     },
     tall: {
       view: '0 0 400 866', fit: 'xMidYMid slice',
       d: 'M -20 700 C 40 690, 70 640, 70 580 S 30 450, 80 400 S 340 420, 350 350 S 320 230, 420 210',
       fade: [-20, 700, 420, 210], gap: 14,
-      wins: [ { at: .3, s: 'takeover' }, { at: .55, s: 'done' }, { at: .77, s: 'run' } ],
+      wins: [ { at: .3, s: 'plan' }, { at: .55, s: 'short' }, { at: .77, s: 'coffee' } ],
       next: { at: .93 }
     }
   };
-  var travelScreens = ['film', 'workout', 'home', 'home'];
+  var travelScreens = ['lift', 'long', 'lift', 'path'];
 
   var svg = document.getElementById('route');
   var phone = document.getElementById('phone');
@@ -368,15 +370,15 @@
       wins.forEach(function (w) { w.g.classList.toggle('on', pos >= w.s - .5); });
     }
 
-    // Still frame: the line drawn to the last win, the phone on the first surprise.
-    if (reduce.matches) { draw(wins[wins.length - 1].s); show('takeover'); return; }
+    // Still frame: the line drawn to the last win, the phone on the earned outing.
+    if (reduce.matches) { draw(wins[wins.length - 1].s); show('coffee'); return; }
 
     // Timeline: travel, hold at each win (the phone cuts to it), travel to "next", hold, fade, repeat.
     var plan = [], t = 0;
     for (var i = 1; i < stops.length; i++) {
       var last = i === stops.length - 1, travel = last ? 1500 : 2300, hold = last ? 1800 : 1200;
       plan.push({ t0: t, t1: t + travel, from: stops[i - 1], to: stops[i], screen: travelScreens[i - 1] }); t += travel;
-      plan.push({ t0: t, t1: t + hold, from: stops[i], to: stops[i], screen: wins[i - 1] ? wins[i - 1].screen : 'home', win: !!wins[i - 1] }); t += hold;
+      plan.push({ t0: t, t1: t + hold, from: stops[i], to: stops[i], screen: wins[i - 1] ? wins[i - 1].screen : 'path', win: !!wins[i - 1] }); t += hold;
     }
     var end = t, total = t + 800, start = 0, lastSeg = null;
 
@@ -392,7 +394,7 @@
       if (seg !== lastSeg) { show(seg.screen); if (seg.win) flash(); lastSeg = seg; }
       raf = requestAnimationFrame(frame);
     }
-    draw(0); show('film');
+    draw(0); show('lift');
     startTimer = setTimeout(function () { raf = requestAnimationFrame(frame); }, 900);
   }
 
