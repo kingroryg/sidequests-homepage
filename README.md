@@ -1,6 +1,6 @@
 # getsidequests.app
 
-The one-screen marketing page for **Sidequests · Train to say yes.**, an iPhone training app. Plain HTML, CSS and a little JavaScript; no build step, no framework, no third-party requests (fonts are self-hosted).
+The one-screen marketing page for **Sidequests · Get Life Ready**, an iPhone training app. Plain HTML, CSS and a little JavaScript; no build step, no framework, no third-party requests (fonts are self-hosted).
 
 ## Settings
 
